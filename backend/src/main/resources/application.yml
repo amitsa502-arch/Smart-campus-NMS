@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: smart-campus-nms
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:smart_campus_nms}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USER:nms_user}
+    password: ${MYSQL_PASSWORD:change_me_strong_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+nms:
+  security:
+    jwt-secret: ${JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    credential-aes-key: ${CREDENTIAL_AES_KEY:0123456789ABCDEF0123456789ABCDEF}
+  polling:
+    enabled: ${NMS_POLLING_ENABLED:true}
+    interval-ms: ${NMS_POLLING_INTERVAL_MS:30000}
+    simulation-mode: ${NMS_SIMULATION_MODE:true}
+  opennms:
+    enabled: ${OPENNMS_ENABLED:false}
+    base-url: ${OPENNMS_BASE_URL:http://localhost:8980/opennms}
+    username: ${OPENNMS_USERNAME:admin}
+    password: ${OPENNMS_PASSWORD:admin}
+  restconf:
+    trust-all-certs: ${RESTCONF_TRUST_ALL_CERTS:true}
